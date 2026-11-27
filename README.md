@@ -1,6 +1,6 @@
 # 陳秉均(機器人世界線)
 
-用 Discord 表情收藏伺服器金句。成員可以用 `/sig 抽籤` 抽一句，也可以用 `/sig 抽圖` 抽圖配人。每個安裝各自使用一個 Discord 伺服器、一個 Cloudflare Worker 和一個 D1 資料庫。部署後由 Cloudflare 執行每分鐘排程，你可以關掉自己的電腦。
+用 Discord 表情收藏伺服器金句。成員可以用 `/sig 抽籤` 抽一句，也可以用 `/sig 抽圖` 抽圖配人。每個安裝各自使用一個 Discord 伺服器、一個 Cloudflare Worker 和一個 D1 資料庫。
 
 本專案的機器人程式可下載、自行執行並部署到你的伺服器。英雄聯盟相關資料的來源與使用條款列在下方的增幅說明。
 
@@ -78,7 +78,7 @@ npm run register
 
 啟用頻道後，機器人會保存已收錄金句的文字快照、原訊息與作者識別資料。圖片在要貼出時向 Discord 讀取，原附件消失後可能無法再次顯示。管理員可用 `/sig 撤選` 或 `/sig 撤圖` 處理不適合繼續抽出的內容。
 
-「抽增幅」是玩家自製功能，依 Riot Games 的粉絲創作政策使用遊戲資料，未獲 Riot Games 背書或贊助。選用率資料來自 arammayhem.com，依 CC BY 4.0 授權使用。[Riot Games 粉絲創作政策](https://www.riotgames.com/en/legal) · [資料署名及改作說明](docs/AUGMENTS.md)
+「抽增幅」是玩家自製功能，依 Riot Games 的粉絲創作政策使用遊戲資料。選用率資料來自 arammayhem.com，依 CC BY 4.0 授權使用。[Riot Games 粉絲創作政策](https://www.riotgames.com/en/legal) · [資料署名及改作說明](docs/AUGMENTS.md)
 
 ## 後續更新
 
