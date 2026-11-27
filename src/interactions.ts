@@ -1,5 +1,5 @@
 import { DiscordClient, type DiscordRole, type MessagePayload } from './discord/client.ts';
-import { ADMIN_SUBCOMMANDS } from './discord/commands.ts';
+import { ADMIN_SUBCOMMANDS, BOT_DISPLAY_NAME } from './discord/commands.ts';
 import { helpMessage, renderPost, textMessage, postText } from './discord/render.ts';
 import { hasManageGuild } from './discord/security.ts';
 import { highestRole, isManageableTierRole } from './discord/roles.ts';
@@ -401,7 +401,7 @@ export async function handleInteraction(interaction: SigmaInteraction, env: Env,
       const jobs=await store.one<{total:number}>("SELECT COUNT(*) AS total FROM outbox WHERE kind<>'notice' AND status IN ('pending','uncertain','sending')");
       const diagnostic=await store.one<{created_at:number;message:string}>("SELECT created_at,json_extract(payload,'$.message') AS message FROM outbox WHERE kind='notice' ORDER BY created_at DESC,id DESC LIMIT 1");
       return textMessage([
-        '西格馬｜值班紀錄',
+        `${BOT_DISPLAY_NAME}｜值班紀錄`,
         `金句蒐集：${settings.quote_enabled==='true'?'開啟':'關閉'} · 回掃最近 90 天`,
         `收藏 ${library?.total??0} 則 · 殿堂 ${library?.hall??0}/20 則 · 圖片暫時無法顯示 ${library?.unavailable??0} 則`,
         `收錄候選 ${backlog?.waiting??0} 則 · 待驗票 ${backlog?.ready??0} 則 · 候選重試 ${backlog?.errors??0} 則`,

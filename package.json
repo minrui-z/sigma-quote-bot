@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "西格馬金句機器人：Discord 伺服器金句、抽圖、表情投票與段位",
+  "description": "陳秉均(機器人世界線)：Discord 伺服器金句、抽圖、表情投票與段位",
   "engines": {
     "node": ">=22.16.0"
   },

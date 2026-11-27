@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SIG_COMMAND } from '../src/discord/commands.ts';
+import { BOT_DISPLAY_NAME, SIG_COMMAND } from '../src/discord/commands.ts';
 
 /** Explicit CLI action only. Importing this module never contacts Discord.
  * https://docs.discord.com/developers/interactions/application-commands#create-guild-application-command
@@ -14,7 +14,7 @@ export async function registerCommands(args: string[] = process.argv.slice(2)): 
   if (!application || !/^\d{1,20}$/.test(application) || !guild || !/^\d{1,20}$/.test(guild) || !token) {
     throw new Error('請在 .dev.vars 或環境變數設定有效的 DISCORD_APPLICATION_ID、DISCORD_GUILD_ID 及 DISCORD_BOT_TOKEN。');
   }
-  if (args.some(arg => arg !== '--rename')) throw new Error('唯一選用參數為 --rename（將 Bot 名稱改成西格馬金句機器人）。');
+  if (args.some(arg => arg !== '--rename')) throw new Error(`唯一選用參數為 --rename（將 Bot 名稱改成${BOT_DISPLAY_NAME}）。`);
   const send = async (path: string, method: string, body: unknown): Promise<void> => {
     const result = await fetch(`https://discord.com/api/v10${path}`, {
       method, headers: { Authorization: `Bot ${token}`, 'Content-Type': 'application/json' },
@@ -31,8 +31,8 @@ export async function registerCommands(args: string[] = process.argv.slice(2)): 
   console.log('已在指定伺服器註冊 /sig 與所有中文子指令。');
   if (args.includes('--rename')) {
     // https://docs.discord.com/developers/resources/user#modify-current-user
-    await send('/users/@me', 'PATCH', { username: '西格馬金句機器人' });
-    await send(`/guilds/${guild}/members/@me`, 'PATCH', { nick: '西格馬金句機器人' });
+    await send('/users/@me', 'PATCH', { username: BOT_DISPLAY_NAME });
+    await send(`/guilds/${guild}/members/@me`, 'PATCH', { nick: BOT_DISPLAY_NAME });
     console.log('Bot 名稱與本伺服器暱稱已更新。');
   }
 }

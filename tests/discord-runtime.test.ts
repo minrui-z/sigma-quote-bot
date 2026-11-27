@@ -74,7 +74,7 @@ test('editing a deferred ephemeral response omits creation-only flags', async ()
     const result = await response.json();
     assert.equal(response.status, 200, JSON.stringify(result));
     assert.equal((Number(body?.flags ?? 0) & 64), 0);
-    assert.match(String(body?.content), /西格馬金句機器人/);
+    assert.match(String(body?.content), /陳秉均\(機器人世界線\)/);
   } finally { await worker.dispose(); }
 });
 

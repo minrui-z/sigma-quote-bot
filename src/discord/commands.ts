@@ -21,11 +21,13 @@ function sub(name: string, description: string, options?: CommandOption[]): Comm
   return { type: 1, name, description, ...(options ? { options } : {}) };
 }
 
+export const BOT_DISPLAY_NAME = '陳秉均(機器人世界線)';
+
 export const ADMIN_SUBCOMMANDS = new Set(["設定", "狀態", "補文", "撤選", "撤圖", "關鍵字"]);
 
 export const SIG_COMMAND = {
   name: "sig",
-  description: "西格馬金句機器人。收金句、抽圖、看段位。",
+  description: `${BOT_DISPLAY_NAME}。收金句、抽圖、看段位。`,
   type: 1,
   options: [
     sub("抽籤", "抽一篇給你看。"),

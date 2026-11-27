@@ -37,7 +37,7 @@ async function setup(t: TestContext) {
 test('health is public and exposes no settings or secrets; unknown routes are 404', async t => {
   const { env, ctx, pending } = await setup(t);
   const result = await handleRequest(new Request('https://sigma.example/health'), env, ctx, NOW);
-  assert.deepEqual(await result.json(), { service: '西格馬金句機器人', ok: true });
+  assert.deepEqual(await result.json(), { service: '陳秉均(機器人世界線)', ok: true });
   assert.equal((await handleRequest(new Request('https://sigma.example/nope'), env, ctx, NOW)).status, 404);
   assert.equal(pending.length, 0);
 });

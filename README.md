@@ -1,4 +1,4 @@
-# 西格馬金句機器人
+# 陳秉均(機器人世界線)
 
 用 Discord 表情收藏伺服器金句。成員可以用 `/sig 抽籤` 抽一句，也可以用 `/sig 抽圖` 抽圖配人。每個安裝各自使用一個 Discord 伺服器、一個 Cloudflare Worker 和一個 D1 資料庫。部署後由 Cloudflare 執行每分鐘排程，你可以關掉自己的電腦。
 
@@ -22,7 +22,7 @@ npm run dev
 
 ### 1. 建立機器人
 
-在 Discord Developer Portal 建立一個 Application，自訂名稱和頭像。在 **Bot → Privileged Gateway Intents** 開啟 **Message Content Intent** 與 **Server Members Intent**。這兩項分別用來讀取啟用頻道的聊天與附件、讀取抽圖所需的成員名單。[Discord Developer Portal](https://discord.com/developers/applications) · [Discord 入門文件](https://docs.discord.com/developers/quick-start/getting-started)
+在 Discord Developer Portal 建立一個名為「陳秉均(機器人世界線)」的 Application，並設定頭像。在 **Bot → Privileged Gateway Intents** 開啟 **Message Content Intent** 與 **Server Members Intent**。這兩項分別用來讀取啟用頻道的聊天與附件、讀取抽圖所需的成員名單。[Discord Developer Portal](https://discord.com/developers/applications) · [Discord 入門文件](https://docs.discord.com/developers/quick-start/getting-started)
 
 把 `.dev.vars.example` 複製為 `.dev.vars`，用文字編輯器填入四個值。這個檔案已列入 Git 忽略清單，Bot Token 請只留在自己的電腦與 Cloudflare Secrets。
 
@@ -52,6 +52,8 @@ npm run deploy
 npx wrangler secret bulk .dev.vars
 npm run register
 ```
+
+已有 Discord Bot 的話，可用 `npm run register -- --rename` 同步更新 Bot 名稱及它在這個伺服器的暱稱。
 
 `deploy` 會印出你自己的 HTTPS 網址。回到 Developer Portal，在 **General Information → Interactions Endpoint URL** 填入該網址加上 `/interactions`，儲存後 Discord 會驗證連線。想再核對 Bot 帳號與身分組權限，可執行 `npm run preflight -- --remote`。[Cloudflare Secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 

@@ -39,7 +39,7 @@ test('paused task entrypoints perform no D1 lock, query or RPC for any task kind
 
 test('paused HTTP health remains public and request signature validation still rejects unsigned or stale input',async()=>{
  const {calls,pending,env,ctx,signed}=await signedSetup();
- const health=await handleRequest(new Request('https://local.test/health'),env,ctx,NOW);assert.equal(health.status,200);assert.deepEqual(await health.json(),{service:'西格馬金句機器人',ok:true});
+ const health=await handleRequest(new Request('https://local.test/health'),env,ctx,NOW);assert.equal(health.status,200);assert.deepEqual(await health.json(),{service:'陳秉均(機器人世界線)',ok:true});
  const unsigned=new Request('https://local.test/interactions',{method:'POST',body:JSON.stringify({type:1})});assert.equal((await handleRequest(unsigned,env,ctx,NOW)).status,401);
  assert.equal((await handleRequest(await signed({type:1},NOW-301000),env,ctx,NOW)).status,401);
  assert.deepEqual(await(await handleRequest(await signed({type:1}),env,ctx,NOW)).json(),{type:1});

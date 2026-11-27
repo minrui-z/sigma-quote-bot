@@ -1,3 +1,4 @@
+import { BOT_DISPLAY_NAME } from './commands.ts';
 import { noMentions, type MessagePayload } from "./client";
 
 export interface RenderPost {
@@ -41,7 +42,7 @@ export function textMessage(content: string, ephemeral = false): MessagePayload 
 
 export function helpMessage(): MessagePayload {
   return textMessage([
-    "**西格馬金句機器人**",
+    `**${BOT_DISPLAY_NAME}**`,
     "你們隨口講，我負責記。",
     "`/sig 抽籤` 抽一句",
     "`/sig 抽增幅` 看這把靠什麼",

@@ -83,7 +83,7 @@ test('workerd completes a signed /sig 說明 through actual D1 and edits the def
   assert.equal(edits.length, 1, 'deferred response must complete through workerd native fetch');
   assert.equal(edits[0]!.method, 'PATCH');
   assert.equal(edits[0]!.authorization, null);
-  assert.match(String(edits[0]!.body.content), /西格馬金句機器人/);
+  assert.match(String(edits[0]!.body.content), /陳秉均\(機器人世界線\)/);
   assert.match(String(edits[0]!.body.content), /\/sig 抽籤/);
   assert.deepEqual(edits[0]!.body.allowed_mentions, { parse: [], replied_user: false });
   const receipt = await db.prepare('SELECT * FROM interaction_receipts WHERE id=?').bind('100').first<{ id: string; received_at: number }>();

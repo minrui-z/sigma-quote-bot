@@ -3,7 +3,7 @@ import { Store, safeError } from './store.ts';
 import { DiscordClient, DiscordError } from './discord/client.ts';
 import { discordRateLimits } from './discord/rate-limits.ts';
 import { verifyDiscordSignature } from './discord/security.ts';
-import { ADMIN_SUBCOMMANDS } from './discord/commands.ts';
+import { ADMIN_SUBCOMMANDS, BOT_DISPLAY_NAME } from './discord/commands.ts';
 import { textMessage } from './discord/render.ts';
 import { handleInteraction, type SigmaInteraction } from './interactions.ts';
 import { deliverDrawResponse, type DrawResponse } from './draw-responses.ts';
@@ -14,7 +14,7 @@ interface Interaction extends SigmaInteraction { id: string; type: number; token
 const json = (value: unknown, status = 200) => Response.json(value, { status });
 export async function handleRequest(request: Request, env: Env, ctx: Pick<ExecutionContext, 'waitUntil'>, now=Date.now()): Promise<Response> {
  const url = new URL(request.url);
- if (url.pathname === '/health' && request.method === 'GET') return json({service:'西格馬金句機器人',ok:true});
+ if (url.pathname === '/health' && request.method === 'GET') return json({service:BOT_DISPLAY_NAME,ok:true});
  if (url.pathname !== '/interactions' || request.method !== 'POST') return new Response('Not found', {status:404});
  if (Number(request.headers.get('content-length') || 0)>65536) return new Response('Too large',{status:413});
  const raw = await request.text();
