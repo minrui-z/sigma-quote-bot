@@ -1,0 +1,2077 @@
+{
+  "schemaVersion": 1,
+  "catalogPatch": "26.22",
+  "statisticsPatch": "26.21",
+  "statisticsDate": "2026-11-03",
+  "retrievedAt": "2026-11-06",
+  "source": {
+    "name": "arammayhem.com",
+    "indexUrl": "https://arammayhem.com/data/v1/index.json",
+    "dataUrl": "https://arammayhem.com/data/v1/26-21/augments.json",
+    "termsUrl": "https://arammayhem.com/data/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data: arammayhem.com",
+    "attributionUrl": "https://arammayhem.com/data/",
+    "dataSource": "ARAM: Mayhem match statistics from a limited sample. Not worldwide data.",
+    "releaseId": "website:20261104_005050:12a0b480af94",
+    "pickRateDefinition": "Augment pick rate as reported by the stats source, in percent.",
+    "limitations": "Limited match sample; not worldwide or Taiwan-specific. The source does not publish the pick-rate denominator. These percentages are popularity weights, not Riot offer probabilities or normalized draw probabilities."
+  },
+  "weightScale": 100,
+  "minimumWeight": 1,
+  "fallbackPolicy": {
+    "missing": "Median of positive observed weights among current-catalog augments of the same rarity; midpoint rounded to nearest integer for even samples.",
+    "zero": "Weight 1, preserving eligibility without presenting a zero as a positive observation.",
+    "sourceRetired": "Do not treat a rate marked retired as a current observation; use same-rarity median.",
+    "raritySource": "Current Riot catalog rarity; statistics source rarity is not used to relabel augments.",
+    "byRarity": {
+      "silver": {
+        "observedPositiveCount": 63,
+        "weight": 1454
+      },
+      "gold": {
+        "observedPositiveCount": 79,
+        "weight": 1622
+      },
+      "prismatic": {
+        "observedPositiveCount": 62,
+        "weight": 1324
+      }
+    }
+  },
+  "customWeightReference": {
+    "method": "maximum-official-weight",
+    "catalogCount": 239,
+    "weight": 7502,
+    "referenceAugmentIds": [
+      3086
+    ]
+  },
+  "coverage": {
+    "catalogCount": 239,
+    "sourceRowCount": 207,
+    "observedCount": 204,
+    "positiveObservedCount": 204,
+    "zeroObservedCount": 0,
+    "fallbackCount": 35,
+    "joinCounts": {
+      "exact-taiwan-name": 197,
+      "official-quest-name-and-client-key": 3,
+      "official-english-name-normalized": 4
+    },
+    "retiredSourceRowsExcluded": [
+      {
+        "sourceAugmentId": "clown_college",
+        "retiredPatch": "26.17"
+      },
+      {
+        "sourceAugmentId": "rabble_rousing",
+        "retiredPatch": "26.12"
+      }
+    ],
+    "unmatchedSourceRows": [
+      {
+        "sourceAugmentId": "clown_college",
+        "retiredPatch": "26.17"
+      },
+      {
+        "sourceAugmentId": "double_defense",
+        "retiredPatch": null
+      },
+      {
+        "sourceAugmentId": "rabble_rousing",
+        "retiredPatch": "26.12"
+      }
+    ],
+    "rarityMismatches": [
+      {
+        "id": 2065,
+        "catalogRarity": "gold",
+        "sourceRarity": "prismatic"
+      },
+      {
+        "id": 2116,
+        "catalogRarity": "gold",
+        "sourceRarity": "silver"
+      }
+    ]
+  },
+  "modifications": [
+    "Mapped published source rates to current Riot IDs without changing observed percentages.",
+    "Excluded source-retired rates and avoided ambiguous internal-key-only matches.",
+    "Derived integer sampling weights and same-rarity median fallbacks; these are not measured pick rates."
+  ],
+  "joinEvidence": {
+    "officialEnglishNamesUrl": "https://raw.communitydragon.org/16.22/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
+    "officialTaiwanNamesUrl": "https://raw.communitydragon.org/16.22/plugins/rcp-be-lol-game-data/global/zh_tw/v1/cherry-augments.json",
+    "nonTaiwanExactMatches": [
+      {
+        "id": 1152,
+        "name": "心鋼起來",
+        "officialEnglishName": "Steel Your Heart",
+        "clientNameId": "ARAM_Quest_SteelYourHeart",
+        "sourceAugmentId": "quest_steel_your_heart",
+        "sourceEnglishName": "Quest: Steel Your Heart",
+        "sourceTaiwanName": "任務：心鋼起來",
+        "joinMethod": "official-quest-name-and-client-key"
+      },
+      {
+        "id": 1154,
+        "name": "阿福英雄",
+        "officialEnglishName": "Urf's Champion",
+        "clientNameId": "ARAM_Quest_UrfsChampion",
+        "sourceAugmentId": "quest_urfs_champion",
+        "sourceEnglishName": "Quest: Urf's Champion",
+        "sourceTaiwanName": "任務：阿福英雄",
+        "joinMethod": "official-quest-name-and-client-key"
+      },
+      {
+        "id": 1156,
+        "name": "烏莉特的法帽",
+        "officialEnglishName": "Wooglet's Witchcap",
+        "clientNameId": "ARAM_Quest_WoogletsWitchcap",
+        "sourceAugmentId": "quest_wooglets_witchcap",
+        "sourceEnglishName": "Quest: Wooglet's Witchcap",
+        "sourceTaiwanName": "任務：烏莉特的法帽",
+        "joinMethod": "official-quest-name-and-client-key"
+      },
+      {
+        "id": 2072,
+        "name": "法術逬裂",
+        "officialEnglishName": "Spell Split",
+        "clientNameId": "Missile_Split",
+        "sourceAugmentId": "spell_split",
+        "sourceEnglishName": "Spellsplit",
+        "sourceTaiwanName": "法術迸裂",
+        "joinMethod": "official-english-name-normalized"
+      },
+      {
+        "id": 2102,
+        "name": "壓力鍋",
+        "officialEnglishName": "Pressure Cooker",
+        "clientNameId": "PressureCooker",
+        "sourceAugmentId": "pressure_cooker",
+        "sourceEnglishName": "Pressure Cooker",
+        "sourceTaiwanName": "壓力火鍋",
+        "joinMethod": "official-english-name-normalized"
+      },
+      {
+        "id": 2111,
+        "name": "當頭棒喝！",
+        "officialEnglishName": "BONK!",
+        "clientNameId": "Bonk",
+        "sourceAugmentId": "bonk",
+        "sourceEnglishName": "BONK!",
+        "sourceTaiwanName": "一棒入魂！",
+        "joinMethod": "official-english-name-normalized"
+      },
+      {
+        "id": 3150,
+        "name": "升級雷霆風暴",
+        "officialEnglishName": "Upgrade Stormsurge",
+        "clientNameId": "Upgrade_Stormsurge",
+        "sourceAugmentId": "upgrade_stormsurge",
+        "sourceEnglishName": "Upgrade: Stormsurge",
+        "sourceTaiwanName": "升級：雷霆風暴",
+        "joinMethod": "official-english-name-normalized"
+      }
+    ],
+    "ambiguousInternalKeyAvoided": [
+      {
+        "id": 2139,
+        "clientNameId": "PinCushion",
+        "usedSourceId": "porcupine",
+        "ignoredSourceId": "pin_cushion",
+        "reason": "Both official Taiwan and English display names identify Porcupine, not the old internal key."
+      },
+      {
+        "id": 2144,
+        "clientNameId": "DoubleDefense",
+        "ignoredSourceId": "double_defense",
+        "reason": "Current Taiwan name is 能力強化 and English name is Bolstered; the old internal key alone cannot establish an unchanged augment."
+      }
+    ]
+  },
+  "augments": [
+    {
+      "id": 1001,
+      "pickRate": 16.86,
+      "weight": 1686,
+      "basis": "observed",
+      "sourceAugmentId": "titans_resolve",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1002,
+      "pickRate": 10.47,
+      "weight": 1047,
+      "basis": "observed",
+      "sourceAugmentId": "apex_inventor",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1004,
+      "pickRate": 30.66,
+      "weight": 3066,
+      "basis": "observed",
+      "sourceAugmentId": "back_to_basics",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1005,
+      "pickRate": 2.32,
+      "weight": 232,
+      "basis": "observed",
+      "sourceAugmentId": "wee_woo_wee_woo",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1006,
+      "pickRate": 12.05,
+      "weight": 1205,
+      "basis": "observed",
+      "sourceAugmentId": "blade_waltz",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1007,
+      "pickRate": 45.43,
+      "weight": 4543,
+      "basis": "observed",
+      "sourceAugmentId": "blunt_force",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1011,
+      "pickRate": 13.37,
+      "weight": 1337,
+      "basis": "observed",
+      "sourceAugmentId": "cant_touch_this",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1013,
+      "pickRate": 19.6,
+      "weight": 1960,
+      "basis": "observed",
+      "sourceAugmentId": "celestial_body",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1015,
+      "pickRate": 8.95,
+      "weight": 895,
+      "basis": "observed",
+      "sourceAugmentId": "circle_of_death",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1018,
+      "pickRate": 9.63,
+      "weight": 963,
+      "basis": "observed",
+      "sourceAugmentId": "courage_of_the_colossus",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1019,
+      "pickRate": 17.82,
+      "weight": 1782,
+      "basis": "observed",
+      "sourceAugmentId": "dashing",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1020,
+      "pickRate": 11.11,
+      "weight": 1111,
+      "basis": "observed",
+      "sourceAugmentId": "dawnbringers_resolve",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1022,
+      "pickRate": 27.8,
+      "weight": 2780,
+      "basis": "observed",
+      "sourceAugmentId": "deft",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1025,
+      "pickRate": 22.74,
+      "weight": 2274,
+      "basis": "observed",
+      "sourceAugmentId": "dive_bomber",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1026,
+      "pickRate": 6.58,
+      "weight": 658,
+      "basis": "observed",
+      "sourceAugmentId": "dont_blink",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1027,
+      "pickRate": null,
+      "weight": 1324,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 1028,
+      "pickRate": 20.16,
+      "weight": 2016,
+      "basis": "observed",
+      "sourceAugmentId": "erosion",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1029,
+      "pickRate": 41.47,
+      "weight": 4147,
+      "basis": "observed",
+      "sourceAugmentId": "ethereal_weapon",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1030,
+      "pickRate": 43.98,
+      "weight": 4398,
+      "basis": "observed",
+      "sourceAugmentId": "eureka",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1034,
+      "pickRate": null,
+      "weight": 1454,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 1036,
+      "pickRate": 10.05,
+      "weight": 1005,
+      "basis": "observed",
+      "sourceAugmentId": "firebrand",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1037,
+      "pickRate": 4.68,
+      "weight": 468,
+      "basis": "observed",
+      "sourceAugmentId": "first_aid_kit",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1038,
+      "pickRate": 28.29,
+      "weight": 2829,
+      "basis": "observed",
+      "sourceAugmentId": "from_beginning_to_end",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1041,
+      "pickRate": 35.9,
+      "weight": 3590,
+      "basis": "observed",
+      "sourceAugmentId": "goliath",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1044,
+      "pickRate": 21.4,
+      "weight": 2140,
+      "basis": "observed",
+      "sourceAugmentId": "ice_cold",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1045,
+      "pickRate": 22.27,
+      "weight": 2227,
+      "basis": "observed",
+      "sourceAugmentId": "infernal_conduit",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1046,
+      "pickRate": 14.49,
+      "weight": 1449,
+      "basis": "observed",
+      "sourceAugmentId": "infernal_soul",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1047,
+      "pickRate": 13.14,
+      "weight": 1314,
+      "basis": "observed",
+      "sourceAugmentId": "its_critical",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1048,
+      "pickRate": 56.57,
+      "weight": 5657,
+      "basis": "observed",
+      "sourceAugmentId": "jeweled_gauntlet",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1051,
+      "pickRate": 7.14,
+      "weight": 714,
+      "basis": "observed",
+      "sourceAugmentId": "light_em_up!",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1053,
+      "pickRate": 36.55,
+      "weight": 3655,
+      "basis": "observed",
+      "sourceAugmentId": "mad_scientist",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1054,
+      "pickRate": 11.55,
+      "weight": 1155,
+      "basis": "observed",
+      "sourceAugmentId": "master_of_duality",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1056,
+      "pickRate": 17.26,
+      "weight": 1726,
+      "basis": "observed",
+      "sourceAugmentId": "mind_to_matter",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1057,
+      "pickRate": 3.77,
+      "weight": 377,
+      "basis": "observed",
+      "sourceAugmentId": "mountainsoul",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1058,
+      "pickRate": 32.06,
+      "weight": 3206,
+      "basis": "observed",
+      "sourceAugmentId": "mystic_punch",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1060,
+      "pickRate": 16.21,
+      "weight": 1621,
+      "basis": "observed",
+      "sourceAugmentId": "ocean_soul",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1061,
+      "pickRate": 2.52,
+      "weight": 252,
+      "basis": "observed",
+      "sourceAugmentId": "ok_boomerang",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1062,
+      "pickRate": 9.9,
+      "weight": 990,
+      "basis": "observed",
+      "sourceAugmentId": "omni_soul",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1063,
+      "pickRate": 8.58,
+      "weight": 858,
+      "basis": "observed",
+      "sourceAugmentId": "outlaws_grit",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1067,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 1068,
+      "pickRate": 54.27,
+      "weight": 5427,
+      "basis": "observed",
+      "sourceAugmentId": "recursion",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1071,
+      "pickRate": 27.62,
+      "weight": 2762,
+      "basis": "observed",
+      "sourceAugmentId": "scopier_weapons",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1072,
+      "pickRate": 3.16,
+      "weight": 316,
+      "basis": "observed",
+      "sourceAugmentId": "searing_dawn",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1073,
+      "pickRate": 23.2,
+      "weight": 2320,
+      "basis": "observed",
+      "sourceAugmentId": "shadow_runner",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1074,
+      "pickRate": 8.81,
+      "weight": 881,
+      "basis": "observed",
+      "sourceAugmentId": "shrink_ray",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1076,
+      "pickRate": 4,
+      "weight": 400,
+      "basis": "observed",
+      "sourceAugmentId": "sonic_boom",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1077,
+      "pickRate": 30.67,
+      "weight": 3067,
+      "basis": "observed",
+      "sourceAugmentId": "soul_siphon",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1079,
+      "pickRate": 13.39,
+      "weight": 1339,
+      "basis": "observed",
+      "sourceAugmentId": "symphony_of_war",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1080,
+      "pickRate": 17.47,
+      "weight": 1747,
+      "basis": "observed",
+      "sourceAugmentId": "tank_it_or_leave_it",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1081,
+      "pickRate": 12.02,
+      "weight": 1202,
+      "basis": "observed",
+      "sourceAugmentId": "tap_dancer",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1084,
+      "pickRate": 23.96,
+      "weight": 2396,
+      "basis": "observed",
+      "sourceAugmentId": "thread_the_needle",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1087,
+      "pickRate": 14.88,
+      "weight": 1488,
+      "basis": "observed",
+      "sourceAugmentId": "typhoon",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1088,
+      "pickRate": 21.9,
+      "weight": 2190,
+      "basis": "observed",
+      "sourceAugmentId": "ultimate_revolution",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1092,
+      "pickRate": 26.98,
+      "weight": 2698,
+      "basis": "observed",
+      "sourceAugmentId": "vulnerability",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1095,
+      "pickRate": 2.18,
+      "weight": 218,
+      "basis": "observed",
+      "sourceAugmentId": "windspeakers_blessing",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1097,
+      "pickRate": 27.87,
+      "weight": 2787,
+      "basis": "observed",
+      "sourceAugmentId": "witchful_thinking",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1098,
+      "pickRate": 15.97,
+      "weight": 1597,
+      "basis": "observed",
+      "sourceAugmentId": "with_haste",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1103,
+      "pickRate": 25.04,
+      "weight": 2504,
+      "basis": "observed",
+      "sourceAugmentId": "bread_and_butter",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1104,
+      "pickRate": 5.3,
+      "weight": 530,
+      "basis": "observed",
+      "sourceAugmentId": "minionmancer",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1105,
+      "pickRate": 27.28,
+      "weight": 2728,
+      "basis": "observed",
+      "sourceAugmentId": "homeguard",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1112,
+      "pickRate": 17.85,
+      "weight": 1785,
+      "basis": "observed",
+      "sourceAugmentId": "ultimate_unstoppable",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1113,
+      "pickRate": 23.64,
+      "weight": 2364,
+      "basis": "observed",
+      "sourceAugmentId": "skilled_sniper",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1115,
+      "pickRate": 20.78,
+      "weight": 2078,
+      "basis": "observed",
+      "sourceAugmentId": "scopiest_weapons",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1116,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 1118,
+      "pickRate": 2.8,
+      "weight": 280,
+      "basis": "observed",
+      "sourceAugmentId": "critical_healing",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1129,
+      "pickRate": 18.69,
+      "weight": 1869,
+      "basis": "observed",
+      "sourceAugmentId": "marksmage",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1133,
+      "pickRate": 24.1,
+      "weight": 2410,
+      "basis": "observed",
+      "sourceAugmentId": "magic_missile",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1134,
+      "pickRate": 15.47,
+      "weight": 1547,
+      "basis": "observed",
+      "sourceAugmentId": "draw_your_sword",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1136,
+      "pickRate": 13.6,
+      "weight": 1360,
+      "basis": "observed",
+      "sourceAugmentId": "slap_around",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1138,
+      "pickRate": 34.98,
+      "weight": 3498,
+      "basis": "observed",
+      "sourceAugmentId": "goredrink",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1141,
+      "pickRate": 2.9,
+      "weight": 290,
+      "basis": "observed",
+      "sourceAugmentId": "all_for_you",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1149,
+      "pickRate": 4.62,
+      "weight": 462,
+      "basis": "observed",
+      "sourceAugmentId": "impassable",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1150,
+      "pickRate": 15.93,
+      "weight": 1593,
+      "basis": "observed",
+      "sourceAugmentId": "bread_and_jam",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1151,
+      "pickRate": 18.99,
+      "weight": 1899,
+      "basis": "observed",
+      "sourceAugmentId": "bread_and_cheese",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1152,
+      "pickRate": 26.21,
+      "weight": 2621,
+      "basis": "observed",
+      "sourceAugmentId": "quest_steel_your_heart",
+      "joinMethod": "official-quest-name-and-client-key"
+    },
+    {
+      "id": 1154,
+      "pickRate": 17.47,
+      "weight": 1747,
+      "basis": "observed",
+      "sourceAugmentId": "quest_urfs_champion",
+      "joinMethod": "official-quest-name-and-client-key"
+    },
+    {
+      "id": 1156,
+      "pickRate": 19.98,
+      "weight": 1998,
+      "basis": "observed",
+      "sourceAugmentId": "quest_wooglets_witchcap",
+      "joinMethod": "official-quest-name-and-client-key"
+    },
+    {
+      "id": 1170,
+      "pickRate": 19.84,
+      "weight": 1984,
+      "basis": "observed",
+      "sourceAugmentId": "scoped_weapons",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1180,
+      "pickRate": 8.83,
+      "weight": 883,
+      "basis": "observed",
+      "sourceAugmentId": "big_brain",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1181,
+      "pickRate": 27.74,
+      "weight": 2774,
+      "basis": "observed",
+      "sourceAugmentId": "heavy_hitter",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1187,
+      "pickRate": 0.51,
+      "weight": 51,
+      "basis": "observed",
+      "sourceAugmentId": "flashbang",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1194,
+      "pickRate": 13.11,
+      "weight": 1311,
+      "basis": "observed",
+      "sourceAugmentId": "fey_magic",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1195,
+      "pickRate": 28.94,
+      "weight": 2894,
+      "basis": "observed",
+      "sourceAugmentId": "giant_slayer",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1204,
+      "pickRate": 6.93,
+      "weight": 693,
+      "basis": "observed",
+      "sourceAugmentId": "stackosaurusrex",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1205,
+      "pickRate": 38.94,
+      "weight": 3894,
+      "basis": "observed",
+      "sourceAugmentId": "adapt",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1206,
+      "pickRate": 20.23,
+      "weight": 2023,
+      "basis": "observed",
+      "sourceAugmentId": "escapade",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1211,
+      "pickRate": 18.65,
+      "weight": 1865,
+      "basis": "observed",
+      "sourceAugmentId": "its_killing_time",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1214,
+      "pickRate": 15.51,
+      "weight": 1551,
+      "basis": "observed",
+      "sourceAugmentId": "spin_to_win",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1225,
+      "pickRate": 26.43,
+      "weight": 2643,
+      "basis": "observed",
+      "sourceAugmentId": "dual_wield",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1237,
+      "pickRate": null,
+      "weight": 1454,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 1238,
+      "pickRate": 60.22,
+      "weight": 6022,
+      "basis": "observed",
+      "sourceAugmentId": "transmute_prismatic",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1243,
+      "pickRate": 31.19,
+      "weight": 3119,
+      "basis": "observed",
+      "sourceAugmentId": "transmute_chaos",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1301,
+      "pickRate": 8.13,
+      "weight": 813,
+      "basis": "observed",
+      "sourceAugmentId": "divine_intervention",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1305,
+      "pickRate": 24.47,
+      "weight": 2447,
+      "basis": "observed",
+      "sourceAugmentId": "leg_day",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1308,
+      "pickRate": 9.2,
+      "weight": 920,
+      "basis": "observed",
+      "sourceAugmentId": "firefox",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1310,
+      "pickRate": null,
+      "weight": 1324,
+      "basis": "rarity-median",
+      "sourceAugmentId": "clown_college",
+      "joinMethod": "exact-taiwan-name",
+      "fallbackReason": "source-retired"
+    },
+    {
+      "id": 1311,
+      "pickRate": 10.05,
+      "weight": 1005,
+      "basis": "observed",
+      "sourceAugmentId": "overflow",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1314,
+      "pickRate": 3.09,
+      "weight": 309,
+      "basis": "observed",
+      "sourceAugmentId": "mighty_shield",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1315,
+      "pickRate": 11.8,
+      "weight": 1180,
+      "basis": "observed",
+      "sourceAugmentId": "swift_and_safe",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1318,
+      "pickRate": 21.74,
+      "weight": 2174,
+      "basis": "observed",
+      "sourceAugmentId": "upgrade_zhonyas",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1319,
+      "pickRate": 14.54,
+      "weight": 1454,
+      "basis": "observed",
+      "sourceAugmentId": "upgrade_immolate",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1320,
+      "pickRate": 30.75,
+      "weight": 3075,
+      "basis": "observed",
+      "sourceAugmentId": "upgrade_collector",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1322,
+      "pickRate": 16.54,
+      "weight": 1654,
+      "basis": "observed",
+      "sourceAugmentId": "get_excited!",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1323,
+      "pickRate": 9.73,
+      "weight": 973,
+      "basis": "observed",
+      "sourceAugmentId": "cruelty",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1324,
+      "pickRate": 3.1,
+      "weight": 310,
+      "basis": "observed",
+      "sourceAugmentId": "protein_shake",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1325,
+      "pickRate": 5.18,
+      "weight": 518,
+      "basis": "observed",
+      "sourceAugmentId": "glass_cannon",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1326,
+      "pickRate": 15.06,
+      "weight": 1506,
+      "basis": "observed",
+      "sourceAugmentId": "nightstalking",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1328,
+      "pickRate": 20.16,
+      "weight": 2016,
+      "basis": "observed",
+      "sourceAugmentId": "critical_rhythm",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1329,
+      "pickRate": 27.97,
+      "weight": 2797,
+      "basis": "observed",
+      "sourceAugmentId": "biggest_snowball_ever",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1331,
+      "pickRate": 1.59,
+      "weight": 159,
+      "basis": "observed",
+      "sourceAugmentId": "empyrean_promise",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1332,
+      "pickRate": 9.41,
+      "weight": 941,
+      "basis": "observed",
+      "sourceAugmentId": "ominous_pact",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1333,
+      "pickRate": 34.15,
+      "weight": 3415,
+      "basis": "observed",
+      "sourceAugmentId": "escape_plan",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1335,
+      "pickRate": 8.03,
+      "weight": 803,
+      "basis": "observed",
+      "sourceAugmentId": "goldrend",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1336,
+      "pickRate": 34.27,
+      "weight": 3427,
+      "basis": "observed",
+      "sourceAugmentId": "upgrade_infinity_edge",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1337,
+      "pickRate": 4.8,
+      "weight": 480,
+      "basis": "observed",
+      "sourceAugmentId": "king_me",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1344,
+      "pickRate": 23.43,
+      "weight": 2343,
+      "basis": "observed",
+      "sourceAugmentId": "final_form",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1347,
+      "pickRate": 2.84,
+      "weight": 284,
+      "basis": "observed",
+      "sourceAugmentId": "poltergeist",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1348,
+      "pickRate": 0.48,
+      "weight": 48,
+      "basis": "observed",
+      "sourceAugmentId": "flash_2",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1349,
+      "pickRate": 24.6,
+      "weight": 2460,
+      "basis": "observed",
+      "sourceAugmentId": "ultimate_awakening",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1353,
+      "pickRate": 34.32,
+      "weight": 3432,
+      "basis": "observed",
+      "sourceAugmentId": "tank_engine",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1358,
+      "pickRate": 9.61,
+      "weight": 961,
+      "basis": "observed",
+      "sourceAugmentId": "pinball",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1361,
+      "pickRate": null,
+      "weight": 1324,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 1373,
+      "pickRate": 50.34,
+      "weight": 5034,
+      "basis": "observed",
+      "sourceAugmentId": "shrink_engine",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1375,
+      "pickRate": 7.11,
+      "weight": 711,
+      "basis": "observed",
+      "sourceAugmentId": "soul_eater",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1379,
+      "pickRate": null,
+      "weight": 1324,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 1384,
+      "pickRate": 23.82,
+      "weight": 2382,
+      "basis": "observed",
+      "sourceAugmentId": "donation",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1386,
+      "pickRate": 2.5,
+      "weight": 250,
+      "basis": "observed",
+      "sourceAugmentId": "spin_me_right_round",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1388,
+      "pickRate": 36.44,
+      "weight": 3644,
+      "basis": "observed",
+      "sourceAugmentId": "infinite_recursion",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1389,
+      "pickRate": 4.55,
+      "weight": 455,
+      "basis": "observed",
+      "sourceAugmentId": "hand_of_baron",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1390,
+      "pickRate": 29.22,
+      "weight": 2922,
+      "basis": "observed",
+      "sourceAugmentId": "phenomenal_evil",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1392,
+      "pickRate": 8.6,
+      "weight": 860,
+      "basis": "observed",
+      "sourceAugmentId": "holy_snowball",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1401,
+      "pickRate": 12.14,
+      "weight": 1214,
+      "basis": "observed",
+      "sourceAugmentId": "growth_spurt",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1402,
+      "pickRate": 8.87,
+      "weight": 887,
+      "basis": "observed",
+      "sourceAugmentId": "stats_on_stats_on_stats!",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1403,
+      "pickRate": 14.75,
+      "weight": 1475,
+      "basis": "observed",
+      "sourceAugmentId": "stats_on_stats!",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1404,
+      "pickRate": 8.8,
+      "weight": 880,
+      "basis": "observed",
+      "sourceAugmentId": "stats!",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1413,
+      "pickRate": 6.18,
+      "weight": 618,
+      "basis": "observed",
+      "sourceAugmentId": "stuck_in_here_with_me",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1415,
+      "pickRate": 34.07,
+      "weight": 3407,
+      "basis": "observed",
+      "sourceAugmentId": "twin_fire",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1416,
+      "pickRate": 14.42,
+      "weight": 1442,
+      "basis": "observed",
+      "sourceAugmentId": "hextech_soul",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1420,
+      "pickRate": 3.28,
+      "weight": 328,
+      "basis": "observed",
+      "sourceAugmentId": "sonata",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1421,
+      "pickRate": 3.02,
+      "weight": 302,
+      "basis": "observed",
+      "sourceAugmentId": "prom_queen",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 1996,
+      "pickRate": 14,
+      "weight": 1400,
+      "basis": "observed",
+      "sourceAugmentId": "upgrade_sheen",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2004,
+      "pickRate": 3.33,
+      "weight": 333,
+      "basis": "observed",
+      "sourceAugmentId": "empowered_by_the_faithful",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2005,
+      "pickRate": 16.26,
+      "weight": 1626,
+      "basis": "observed",
+      "sourceAugmentId": "triggered_inferno",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2009,
+      "pickRate": 29.16,
+      "weight": 2916,
+      "basis": "observed",
+      "sourceAugmentId": "zealot",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2010,
+      "pickRate": 13.97,
+      "weight": 1397,
+      "basis": "observed",
+      "sourceAugmentId": "double_tap",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2016,
+      "pickRate": 14.23,
+      "weight": 1423,
+      "basis": "observed",
+      "sourceAugmentId": "juiced",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2018,
+      "pickRate": 38.26,
+      "weight": 3826,
+      "basis": "observed",
+      "sourceAugmentId": "purist___caster",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2026,
+      "pickRate": 9.33,
+      "weight": 933,
+      "basis": "observed",
+      "sourceAugmentId": "kill_secured",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2032,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2034,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2043,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2054,
+      "pickRate": 5.79,
+      "weight": 579,
+      "basis": "observed",
+      "sourceAugmentId": "tripleshot",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2055,
+      "pickRate": 7.26,
+      "weight": 726,
+      "basis": "observed",
+      "sourceAugmentId": "multishot",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2062,
+      "pickRate": 7.84,
+      "weight": 784,
+      "basis": "observed",
+      "sourceAugmentId": "echo_cast",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2064,
+      "pickRate": 7.58,
+      "weight": 758,
+      "basis": "observed",
+      "sourceAugmentId": "quickstep",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2065,
+      "pickRate": 1.78,
+      "weight": 178,
+      "basis": "observed",
+      "sourceAugmentId": "terror",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2072,
+      "pickRate": 9.06,
+      "weight": 906,
+      "basis": "observed",
+      "sourceAugmentId": "spell_split",
+      "joinMethod": "official-english-name-normalized"
+    },
+    {
+      "id": 2073,
+      "pickRate": 14.99,
+      "weight": 1499,
+      "basis": "observed",
+      "sourceAugmentId": "siphon",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2076,
+      "pickRate": 9.01,
+      "weight": 901,
+      "basis": "observed",
+      "sourceAugmentId": "stay_resolute",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2077,
+      "pickRate": 16.22,
+      "weight": 1622,
+      "basis": "observed",
+      "sourceAugmentId": "ravenous_bind",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2078,
+      "pickRate": 6.33,
+      "weight": 633,
+      "basis": "observed",
+      "sourceAugmentId": "chain_reaction",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2080,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2083,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2087,
+      "pickRate": 37.74,
+      "weight": 3774,
+      "basis": "observed",
+      "sourceAugmentId": "archmage",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2088,
+      "pickRate": 11.01,
+      "weight": 1101,
+      "basis": "observed",
+      "sourceAugmentId": "snowday",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2091,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2096,
+      "pickRate": 12.73,
+      "weight": 1273,
+      "basis": "observed",
+      "sourceAugmentId": "lil_extra_help",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2098,
+      "pickRate": 8.11,
+      "weight": 811,
+      "basis": "observed",
+      "sourceAugmentId": "en_passant",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2099,
+      "pickRate": 16.02,
+      "weight": 1602,
+      "basis": "observed",
+      "sourceAugmentId": "rite_of_ascension",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2100,
+      "pickRate": 24.16,
+      "weight": 2416,
+      "basis": "observed",
+      "sourceAugmentId": "pursuit_of_haste",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2102,
+      "pickRate": 12.87,
+      "weight": 1287,
+      "basis": "observed",
+      "sourceAugmentId": "pressure_cooker",
+      "joinMethod": "official-english-name-normalized"
+    },
+    {
+      "id": 2103,
+      "pickRate": 15.83,
+      "weight": 1583,
+      "basis": "observed",
+      "sourceAugmentId": "from_downtown",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2104,
+      "pickRate": null,
+      "weight": 1324,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2107,
+      "pickRate": null,
+      "weight": 1324,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2111,
+      "pickRate": 8.66,
+      "weight": 866,
+      "basis": "observed",
+      "sourceAugmentId": "bonk",
+      "joinMethod": "official-english-name-normalized"
+    },
+    {
+      "id": 2115,
+      "pickRate": null,
+      "weight": 1324,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2116,
+      "pickRate": 21.89,
+      "weight": 2189,
+      "basis": "observed",
+      "sourceAugmentId": "pursuit_of_power",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2119,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2123,
+      "pickRate": 16.9,
+      "weight": 1690,
+      "basis": "observed",
+      "sourceAugmentId": "overloaded",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2125,
+      "pickRate": 7.4,
+      "weight": 740,
+      "basis": "observed",
+      "sourceAugmentId": "its_go_time",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2126,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2127,
+      "pickRate": null,
+      "weight": 1454,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2129,
+      "pickRate": 3.96,
+      "weight": 396,
+      "basis": "observed",
+      "sourceAugmentId": "terraind",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2131,
+      "pickRate": 6.28,
+      "weight": 628,
+      "basis": "observed",
+      "sourceAugmentId": "dont_change_the_channel",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2132,
+      "pickRate": 37.2,
+      "weight": 3720,
+      "basis": "observed",
+      "sourceAugmentId": "warlock_juicebox",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2133,
+      "pickRate": 2.06,
+      "weight": 206,
+      "basis": "observed",
+      "sourceAugmentId": "mercys_strike",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2134,
+      "pickRate": null,
+      "weight": 1324,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2135,
+      "pickRate": 5.34,
+      "weight": 534,
+      "basis": "observed",
+      "sourceAugmentId": "pin_cushion",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2136,
+      "pickRate": 7.68,
+      "weight": 768,
+      "basis": "observed",
+      "sourceAugmentId": "trusty_weapon",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2137,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2138,
+      "pickRate": 5.01,
+      "weight": 501,
+      "basis": "observed",
+      "sourceAugmentId": "adaptive_ward",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2139,
+      "pickRate": 6.88,
+      "weight": 688,
+      "basis": "observed",
+      "sourceAugmentId": "porcupine",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2140,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2141,
+      "pickRate": 19.66,
+      "weight": 1966,
+      "basis": "observed",
+      "sourceAugmentId": "ultra_hydra",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 2143,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2144,
+      "pickRate": null,
+      "weight": 1454,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 2157,
+      "pickRate": 25.41,
+      "weight": 2541,
+      "basis": "observed",
+      "sourceAugmentId": "upgrade_deaths_dance",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3004,
+      "pickRate": 20.82,
+      "weight": 2082,
+      "basis": "observed",
+      "sourceAugmentId": "get_jinxed",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3016,
+      "pickRate": 8.43,
+      "weight": 843,
+      "basis": "observed",
+      "sourceAugmentId": "third_times_the_harm",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3018,
+      "pickRate": 26.98,
+      "weight": 2698,
+      "basis": "observed",
+      "sourceAugmentId": "big_shot",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3025,
+      "pickRate": 1.56,
+      "weight": 156,
+      "basis": "observed",
+      "sourceAugmentId": "sound_barrier",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3036,
+      "pickRate": 10.71,
+      "weight": 1071,
+      "basis": "observed",
+      "sourceAugmentId": "double_time",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3039,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 3048,
+      "pickRate": null,
+      "weight": 1324,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 3049,
+      "pickRate": 38.67,
+      "weight": 3867,
+      "basis": "observed",
+      "sourceAugmentId": "armored_impact",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3051,
+      "pickRate": 12.57,
+      "weight": 1257,
+      "basis": "observed",
+      "sourceAugmentId": "blue_barrier",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3052,
+      "pickRate": 10.48,
+      "weight": 1048,
+      "basis": "observed",
+      "sourceAugmentId": "hands_off_the_talent",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3053,
+      "pickRate": 2.82,
+      "weight": 282,
+      "basis": "observed",
+      "sourceAugmentId": "mosh_monster",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3055,
+      "pickRate": 46.06,
+      "weight": 4606,
+      "basis": "observed",
+      "sourceAugmentId": "ultimate_recursion",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3058,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 3059,
+      "pickRate": null,
+      "weight": 1454,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 3060,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 3063,
+      "pickRate": 9.09,
+      "weight": 909,
+      "basis": "observed",
+      "sourceAugmentId": "gift_of_the_drowned",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3071,
+      "pickRate": 8.55,
+      "weight": 855,
+      "basis": "observed",
+      "sourceAugmentId": "brass_blast",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3075,
+      "pickRate": 9.31,
+      "weight": 931,
+      "basis": "observed",
+      "sourceAugmentId": "recoil",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3078,
+      "pickRate": 42.25,
+      "weight": 4225,
+      "basis": "observed",
+      "sourceAugmentId": "the_boom_and_the_bass",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3079,
+      "pickRate": 6.51,
+      "weight": 651,
+      "basis": "observed",
+      "sourceAugmentId": "totentanz",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3081,
+      "pickRate": 52.21,
+      "weight": 5221,
+      "basis": "observed",
+      "sourceAugmentId": "weapon_of_destiny",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3085,
+      "pickRate": 14.5,
+      "weight": 1450,
+      "basis": "observed",
+      "sourceAugmentId": "flow_of_spirit",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3086,
+      "pickRate": 75.02,
+      "weight": 7502,
+      "basis": "observed",
+      "sourceAugmentId": "bees",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3088,
+      "pickRate": 24.09,
+      "weight": 2409,
+      "basis": "observed",
+      "sourceAugmentId": "crimson_cobalt",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3094,
+      "pickRate": 19.63,
+      "weight": 1963,
+      "basis": "observed",
+      "sourceAugmentId": "lich_brain",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3116,
+      "pickRate": 40.6,
+      "weight": 4060,
+      "basis": "observed",
+      "sourceAugmentId": "take_em_down_down_down",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3118,
+      "pickRate": 25.32,
+      "weight": 2532,
+      "basis": "observed",
+      "sourceAugmentId": "arcane_axiom",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3121,
+      "pickRate": 10.19,
+      "weight": 1019,
+      "basis": "observed",
+      "sourceAugmentId": "fruitify",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3123,
+      "pickRate": 23.31,
+      "weight": 2331,
+      "basis": "observed",
+      "sourceAugmentId": "jeweled_bracelet",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3129,
+      "pickRate": 16.48,
+      "weight": 1648,
+      "basis": "observed",
+      "sourceAugmentId": "sap_magic",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3131,
+      "pickRate": 36.75,
+      "weight": 3675,
+      "basis": "observed",
+      "sourceAugmentId": "still_here",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3132,
+      "pickRate": 17.76,
+      "weight": 1776,
+      "basis": "observed",
+      "sourceAugmentId": "heavy_is_the_crown",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3134,
+      "pickRate": 18.61,
+      "weight": 1861,
+      "basis": "observed",
+      "sourceAugmentId": "lonely_warrior",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3149,
+      "pickRate": 1.88,
+      "weight": 188,
+      "basis": "observed",
+      "sourceAugmentId": "group_hug",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3150,
+      "pickRate": 25.81,
+      "weight": 2581,
+      "basis": "observed",
+      "sourceAugmentId": "upgrade_stormsurge",
+      "joinMethod": "official-english-name-normalized"
+    },
+    {
+      "id": 3159,
+      "pickRate": null,
+      "weight": 1324,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 3163,
+      "pickRate": 5.94,
+      "weight": 594,
+      "basis": "observed",
+      "sourceAugmentId": "enchanting_butterflies",
+      "joinMethod": "exact-taiwan-name"
+    },
+    {
+      "id": 3170,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 3171,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 3172,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 3173,
+      "pickRate": null,
+      "weight": 1622,
+      "basis": "rarity-median",
+      "fallbackReason": "no-trustworthy-source-match"
+    },
+    {
+      "id": 12317,
+      "pickRate": 20.97,
+      "weight": 2097,
+      "basis": "observed",
+      "sourceAugmentId": "pandorasbox",
+      "joinMethod": "exact-taiwan-name"
+    }
+  ]
+}

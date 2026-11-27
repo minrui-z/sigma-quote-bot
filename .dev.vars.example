@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local development; never commit real secrets.
+DISCORD_APPLICATION_ID=
+DISCORD_PUBLIC_KEY=
+DISCORD_BOT_TOKEN=
+DISCORD_GUILD_ID=
+# Optional, read-only preflight health check:
+# SIGMA_HEALTH_URL=https://your-worker.workers.dev/health

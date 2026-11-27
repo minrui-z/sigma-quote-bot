@@ -1,0 +1,31 @@
+{
+  "name": "sigma-quote-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "西格馬金句機器人：Discord 伺服器金句、抽圖、表情投票與段位",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test && npm run build",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "db:local": "wrangler d1 migrations apply DB --local && wrangler d1 execute DB --local --file scripts/initialize-quotes.sql",
+    "db:remote": "wrangler d1 migrations apply DB --remote && wrangler d1 execute DB --remote --file scripts/initialize-quotes.sql",
+    "register": "node --import tsx scripts/register-commands.ts",
+    "preflight": "node --import tsx scripts/preflight.ts",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20260921.1",
+    "@types/node": "^25.0.0",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20260918.0-alpha",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "wrangler": "4.135.0"
+  }
+}
