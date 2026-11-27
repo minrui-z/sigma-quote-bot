@@ -5,7 +5,7 @@
   "type": "module",
   "description": "西格馬金句機器人：Discord 伺服器金句、抽圖、表情投票與段位",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.16.0"
   },
   "scripts": {
     "dev": "wrangler dev --test-scheduled",
